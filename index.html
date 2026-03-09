@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KickBricks</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, Helvetica, sans-serif;}
+body{background:#0a0a0a;color:white;}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:black;border-bottom:2px solid #0077ff;}
+.logo{font-size:28px;font-weight:bold;color:#0077ff;}
+nav a{color:white;margin-left:20px;text-decoration:none;font-weight:bold;}
+.hero{height:50vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(black,#001a3a);}
+.hero h1{font-size:48px;margin-bottom:10px;}
+.hero p{opacity:0.8;}
+.btn{margin-top:20px;padding:12px 30px;background:#0077ff;border:none;color:white;font-weight:bold;cursor:pointer;}
+.section{padding:50px;}
+label{display:block;margin:10px 0 5px;}
+input[type=text], select{width:100%;padding:8px;margin-bottom:10px;border-radius:5px;border:none;}
+.cart{position:fixed;top:20px;right:20px;background:#111;padding:20px;border-radius:10px;width:300px;max-height:80vh;overflow-y:auto;display:none;flex-direction:column;}
+.cart h3{margin-bottom:15px;text-align:center;color:#0077ff;}
+.cart-item{display:flex;justify-content:space-between;margin-bottom:10px;}
+.cart-item button{background:red;color:white;border:none;padding:2px 6px;cursor:pointer;}
+footer{text-align:center;padding:20px;background:black;margin-top:40px;}
+.contact-btn{margin-top:20px;padding:12px 30px;background:#0077ff;border:none;color:white;font-weight:bold;cursor:pointer;text-decoration:none;}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">KickBricks</div>
+<nav>
+<a href="#">Inicio</a>
+<a href="#proveedores">Proveedores</a>
+<a href="#camisetas">Camisetas</a>
+<a href="#zapatillas">Zapatillas</a>
+<a href="#" id="cart-toggle"><i class="fas fa-shopping-cart"></i> Carrito</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>KickBricks</h1>
+<p>Pedidos personalizados y proveedores 5€</p>
+<button class="btn" onclick="document.getElementById('proveedores').scrollIntoView({behavior:'smooth'})">Ver proveedores</button>
+</section>
+
+<section class="section" id="proveedores">
+<h2>Proveedores 5€</h2>
+<p>Todos los productos a 5€. Selecciona el proveedor y especifica lo que quieres:</p>
+<label for="lego-request">Especifica tu pedido:</label>
+<input type="text" id="lego-request" placeholder="Ej: Set LEGO Star Wars, cantidad 2">
+<button class="btn" onclick="addToCart('Proveedores 5€',5,document.getElementById('lego-request').value)">Añadir al carrito</button>
+</section>
+
+<section class="section" id="camisetas">
+<h2>Camisetas</h2>
+<p>Elige la versión, talla y agrega extras si quieres:</p>
+
+<label for="shirt-version">Versión:</label>
+<select id="shirt-version">
+<option value="14">Fan - 14€</option>
+<option value="18">Jugador - 18€</option>
+<option value="18retro">Retro - 18€</option>
+<option value="16">Niño - 16€</option>
+<option value="18adult">Conjunto adulto - 18€</option>
+<option value="25">NBA - 25€</option>
+</select>
+
+<label for="shirt-size">Talla:</label>
+<select id="shirt-size">
+<option value="XS">XS</option>
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+<option value="XXL">XXL</option>
+<option value="Niño 4">Niño 4</option>
+<option value="Niño 6">Niño 6</option>
+<option value="Niño 8">Niño 8</option>
+<option value="Niño 10">Niño 10</option>
+<option value="Niño 12">Niño 12</option>
+<option value="Niño 14">Niño 14</option>
+</select>
+
+<label><input type="checkbox" id="personalizacion"> Personalización +2€</label>
+<label><input type="checkbox" id="manga"> Manga larga +3€</label>
+<label><input type="checkbox" id="parches"> Parches +1€</label>
+
+<label for="shirt-request">Especifica tu pedido:</label>
+<input type="text" id="shirt-request" placeholder="Ej: Real Madrid, color blanco">
+
+<button class="btn" onclick="addShirt()">Añadir al carrito</button>
+</section>
+
+<section class="section" id="zapatillas">
+<h2>Zapatillas</h2>
+<p>Precio fijo: 40€</p>
+<label for="shoe-size">Talla:</label>
+<select id="shoe-size">
+<option value="36">36</option>
+<option value="37">37</option>
+<option value="38">38</option>
+<option value="39">39</option>
+<option value="40">40</option>
+<option value="41">41</option>
+<option value="42">42</option>
+<option value="43">43</option>
+<option value="44">44</option>
+<option value="45">45</option>
+</select>
+<label for="shoes-request">Especifica tu pedido:</label>
+<input type="text" id="shoes-request" placeholder="Ej: Nike Dunk, color negro">
+<button class="btn" onclick="addCart('Zapatillas',40,document.getElementById('shoes-request').value+' Talla '+document.getElementById('shoe-size').value)">Añadir al carrito</button>
+</section>
+
+<section class="section" id="pais-envio">
+<h2>Selecciona tu país</h2>
+<label for="country">País:</label>
+<select id="country" onchange="updateEnvio()">
+<option value="España">España</option>
+<option value="Internacional">Internacional</option>
+</select>
+</section>
+
+<div class="cart" id="cart">
+<h3>Carrito 🛒</h3>
+<div id="cart-items"></div>
+<div style="margin-top:10px;text-align:center;">
+<button class="btn" onclick="checkout()">Pagar con PayPal / Tarjeta</button>
+</div>
+</div>
+
+<footer>
+<p>© 2026 KickBricks</p>
+<a class="contact-btn" href="https://wa.me/34649044454" target="_blank">Contactar por WhatsApp</a>
+</footer>
+
+<script>
+let cart = [];
+let envioTipo = 'España';
+
+function updateEnvio(){
+  envioTipo = document.getElementById('country').value;
+  renderCart();
+}
+
+function addCart(name, price, note){
+  if(note.trim()===''){alert('Debes especificar tu pedido'); return;}
+  cart.push({name, price, note});
+  renderCart();
+}
+
+function addShirt(){
+  let version = document.getElementById('shirt-version').value;
+  let price = 0;
+  switch(version){
+    case '14': price=14; break;
+    case '18': price=18; break;
+    case '18retro': price=18; break;
+    case '16': price=16; break;
+    case '18adult': price=18; break;
+    case '25': price=25; break;
+  }
+  if(document.getElementById('personalizacion').checked) price+=2;
+  if(document.getElementById('manga').checked) price+=3;
+  if(document.getElementById('parches').checked) price+=1;
+  let size = document.getElementById('shirt-size').value;
+  let note = document.getElementById('shirt-request').value;
+  if(note.trim()===''){alert('Debes especificar tu pedido'); return;}
+  addCart('Camiseta',price,note+' Talla '+size);
+}
+
+function renderCart(){
+  const cartItems = document.getElementById('cart-items');
+  cartItems.innerHTML = '';
+  let subtotal = 0;
+  cart.forEach((item,i)=>{
+    subtotal += item.price;
+    let div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `${item.name} (${item.note}) - ${item.price}€ <button onclick="removeFromCart(${i})">X</button>`;
+    cartItems.appendChild(div);
+  });
+  // Envío automático
+  let envio = 0;
+  if(envioTipo==='España'){
+    envio = (subtotal>=50)?0:5;
+  } else {
+    envio = (subtotal>=100)?0:20;
+  }
+  let divEnvio = document.createElement('div');
+  divEnvio.style.marginTop='10px';
+  divEnvio.innerHTML=`Subtotal: ${subtotal}€ <br>Envío: ${envio}€ <br>Total: ${subtotal + envio}€`;
+  cartItems.appendChild(divEnvio);
+}
+
+function removeFromCart(index){
+  cart.splice(index,1);
+  renderCart();
+}
+
+document.getElementById('cart-toggle').addEventListener('click',()=>{
+  const c = document.getElementById('cart');
+  c.style.display = c.style.display === 'flex' ? 'none' : 'flex';
+});
+
+function checkout(){
+  if(cart.length===0){alert('El carrito está vacío'); return;}
+  let total = 0;
+  let description = '';
+  cart.forEach(item=>{
+    total += item.price;
+    description += `${item.name} (${item.note}) | `;
+  });
+  // Envío
+  let envio = 0;
+  if(envioTipo==='España'){ envio = (total>=50)?0:5; } 
+  else { envio = (total>=100)?0:20; }
+  total += envio;
+  description += `Envío: ${envio}€`;
+  let url = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=adriandominguezm7@paypal.com&currency_code=EUR&amount=${total}&item_name=${encodeURIComponent(description)}&landing_page=Billing`;
+  window.open(url,'_blank');
+}
+</script>
